@@ -12,12 +12,7 @@ O **CareFlow** é um sistema completo de gerenciamento assistencial, desenvolvid
 * **Banco de Dados:** H2 Database (Em memória, ideal para desenvolvimento)
 * **Gerenciador de Dependências:** Maven
 
-### **Frontend**
-* **Ambiente de Execução:** Node.js
-* **Framework/Ferramenta:** Vite / React
-* **Linguagem:** TypeScript
 
----
 
 ## 🚀 Como Executar o Projeto
 
