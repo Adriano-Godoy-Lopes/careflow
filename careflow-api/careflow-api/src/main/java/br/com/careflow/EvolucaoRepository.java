@@ -6,6 +6,7 @@ import java.util.List;
 
 @Repository
 public interface EvolucaoRepository extends JpaRepository<Evolucao, Long> {
-    // Busca todas as evoluções de um paciente específico passando o ID dele
-    List<Evolucao> findByAssistidoIdOrderByDataHoraDesc(Long assistidoId);
+
+    // Deixe o método simplificado assim para o Spring não buscar um atributo inexistente
+    List<Evolucao> findByAssistidoId(Long assistidoId);
 }
