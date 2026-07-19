@@ -19,7 +19,6 @@ O **CareFlow** é um sistema completo de gerenciamento assistencial, desenvolvid
 ### 1. Pré-requisitos
 Antes de começar, certifique-se de ter instalado em sua máquina:
 * **Java JDK 17** ou superior.
-* **Node.js** instalado (para o Frontend).
 
 ---
 
