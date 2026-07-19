@@ -1,0 +1,35 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.17.0
+2 info using node@v22.13.0
+3 silly config load:file:C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\usrlabecon\.npmrc
+5 silly config load:file:C:\Users\usrlabecon\AppData\Roaming\npm\etc\npmrc
+6 verbose title npm create vite@latest careflow-web
+7 verbose argv "create" "vite@latest" "careflow-web"
+8 verbose logfile logs-max:10 dir:C:\Users\usrlabecon\Downloads\careflow-api\.npm_cache\_logs\2026-07-13T23_56_02_828Z-
+9 verbose logfile C:\Users\usrlabecon\Downloads\careflow-api\.npm_cache\_logs\2026-07-13T23_56_02_828Z-debug-0.log
+10 silly logfile done cleaning log files
+11 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+12 http fetch GET 200 https://registry.npmjs.org/npm 240ms
+13 http fetch GET 200 https://registry.npmjs.org/create-vite 152ms (cache miss)
+14 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+15 verbose stack Error: canceled
+15 verbose stack     at exec (C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\node_modules\libnpmexec\lib\index.js:304:19)
+15 verbose stack     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+15 verbose stack     at async Init.execCreate (C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\lib\commands\init.js:141:5)
+15 verbose stack     at async Init.exec (C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\lib\commands\init.js:46:14)
+15 verbose stack     at async Npm.exec (C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\lib\npm.js:193:9)
+15 verbose stack     at async module.exports (C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\lib\cli\entry.js:67:5)
+16 error canceled
+17 verbose cwd C:\Users\usrlabecon\Downloads\careflow-api
+18 verbose os Windows_NT 10.0.19045
+19 verbose node v22.13.0
+20 verbose npm  v11.17.0
+21 notice
+21 notice New [33mminor[39m version of npm available! [33m11.17.0[39m -> [34m11.18.0[39m
+21 notice Changelog: [34mhttps://github.com/npm/cli/releases/tag/v11.18.0[39m
+21 notice To update run: [4mnpm install -g npm@11.18.0[24m
+21 notice  { force: true, [Symbol(proc-log.meta)]: true }
+22 verbose exit 1
+23 verbose code 1
+24 error A complete log of this run can be found in: C:\Users\usrlabecon\Downloads\careflow-api\.npm_cache\_logs\2026-07-13T23_56_02_828Z-debug-0.log

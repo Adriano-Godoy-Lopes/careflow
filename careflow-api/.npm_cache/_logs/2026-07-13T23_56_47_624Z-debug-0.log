@@ -1,0 +1,24 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.17.0
+2 info using node@v22.13.0
+3 silly config load:file:C:\Users\usrlabecon\AppData\Roaming\npm\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\usrlabecon\.npmrc
+5 silly config load:file:C:\Users\usrlabecon\AppData\Roaming\npm\etc\npmrc
+6 verbose title npm create vite@latest careflow-web
+7 verbose argv "create" "vite@latest" "careflow-web"
+8 verbose logfile logs-max:10 dir:C:\Users\usrlabecon\Downloads\careflow-api\.npm_cache\_logs\2026-07-13T23_56_47_624Z-
+9 verbose logfile C:\Users\usrlabecon\Downloads\careflow-api\.npm_cache\_logs\2026-07-13T23_56_47_624Z-debug-0.log
+10 silly logfile done cleaning log files
+11 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+12 http fetch GET 200 https://registry.npmjs.org/create-vite 161ms (cache revalidated)
+13 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+14 silly idealTree buildDeps
+15 silly fetch manifest create-vite@9.1.1
+16 silly packumentCache full:https://registry.npmjs.org/create-vite cache-miss
+17 http fetch GET 200 https://registry.npmjs.org/create-vite 54ms (cache miss)
+18 silly packumentCache full:https://registry.npmjs.org/create-vite set size:undefined disposed:false
+19 silly placeDep ROOT create-vite@9.1.1 OK for:  want: 9.1.1
+20 silly reify moves {}
+21 http cache create-vite@https://registry.npmjs.org/create-vite/-/create-vite-9.1.1.tgz 0ms (cache hit)
+22 silly tarball no local data for create-vite@https://registry.npmjs.org/create-vite/-/create-vite-9.1.1.tgz. Extracting by manifest.
+23 http fetch GET 200 https://registry.npmjs.org/create-vite/-/create-vite-9.1.1.tgz 680ms (cache miss)
