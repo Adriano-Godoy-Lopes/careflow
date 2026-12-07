@@ -20,7 +20,7 @@ Estas diretrizes valem para o Episódio 001 (refação) e para todos os episódi
 - Elementos 2D e 3D devem ter harmonia visual.
 
 ### Personagem IAgo
-- **Regra permanente (definida pelo usuário):** nos próximos vídeos usar o modelo ORIGINAL do IAgo enviado pelo usuário (folha oficial), não uma releitura. O rig SVG atual (`iagora/src/iago/`) foi redesenhado à mão a partir da imagem vista no chat e é só aproximação. Arquivo original ainda não está no repositório: ao recebê-lo, salvar em `iagora/assets/iago/` (versionado) e usá-lo como fonte/referência direta; comparar lado a lado antes de renderizar.
+- **Regra permanente (definida pelo usuário):** nos próximos vídeos usar o modelo ORIGINAL do IAgo enviado pelo usuário (folha oficial), não uma releitura. O rig SVG atual (`iagora/src/iago/`) foi redesenhado à mão a partir da imagem vista no chat e é só aproximação. Folha oficial salva em `iagora/assets/iago/folha_oficial_iago.png` (e `.webp`); usá-la como fonte/referência direta; comparar lado a lado antes de renderizar.
 - Reproduzir fielmente a folha oficial de personagem: cabeça arredondada, cabelo castanho bagunçado, olhos ovais pretos, sobrancelhas expressivas, moletom preto, calça cargo escura, tênis preto/branco, contorno amarelo.
 - Personalidade: jovem, curiosa, carismática e atrapalhada (impulsivo).
 - Mochila é opcional; no Episódio 001 NÃO usar mochila.
