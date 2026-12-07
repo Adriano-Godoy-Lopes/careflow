@@ -59,3 +59,8 @@ Estas diretrizes valem para o Episódio 001 (refação) e para todos os episódi
 - Camadas 2.5D: 3D traseiro → IAgo 2D → 3D dianteiro (oclusão pelo balcão) → mãos 2D por cima → overlays.
 - Ambiente sem ElevenLabs/Blender: vozes via Kokoro (local, gratuito); sem Blender (todo 3D é three.js).
   Modelos TTS ficam em `iagora/assets/models` (ignorados no git; baixar do release `kokoro-onnx model-files-v1.0`).
+
+## Skills do projeto (`.claude/skills/`, acionamento manual)
+`/iagora-short`, `/iagora-longo`, `/iagora-audio`, `/iagora-qa`, `/iagora-render`. Seguir daqui para frente:
+audio-first, prévia 540x960 antes do render final, QA obrigatório (não declarar ter assistido/ouvido o que só foi amostrado),
+nunca publicar automaticamente e nunca sobrescrever versões anteriores.
