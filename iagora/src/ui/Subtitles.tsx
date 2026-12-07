@@ -11,7 +11,7 @@ export const Subtitles: React.FC<{ta: number}> = ({ta}) => {
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top: 1330, display: 'flex', justifyContent: 'center', transform: `scale(${0.88 + 0.12 * k})`, opacity: clamp((ta - c.start + 0.05) / 0.08)}}>
       <div style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 74, lineHeight: 1.12, textAlign: 'center', letterSpacing: -1, WebkitTextStroke: '14px #000', paintOrder: 'stroke fill', textShadow: '0 8px 0 #000', maxWidth: 960}}>
-        {c.words.map((w, i) => { const active = ta >= w[1] && ta <= w[2] + 0.06; const key = KEY.has(norm(w[0])); return <span key={i} style={{color: active || key ? '#FFC107' : '#fff', display: 'inline-block', marginRight: 18, transform: active ? 'scale(1.1)' : 'none'}}>{w[0]}</span>; })}
+        {c.words.map((w, i) => { const active = ta >= w[1] && ta <= w[2] + 0.06; const key = KEY.has(norm(w[0])); return <span key={i} style={{color: active || key ? '#FFC107' : '#fff', display: 'inline-block', marginRight: 36, transform: active ? 'scale(1.1)' : 'none'}}>{w[0]}</span>; })}
       </div>
     </div>
   );
