@@ -1,0 +1,80 @@
+{
+ "s1_iago": {
+  "who": "iago",
+  "text": "Não, não, não! Meu celular!",
+  "dur": 1.546,
+  "sr": 24000
+ },
+ "s2_iago": {
+  "who": "iago",
+  "text": "E agora?",
+  "dur": 0.735,
+  "sr": 24000
+ },
+ "s3_narr1": {
+  "who": "narr",
+  "text": "Calma, IAgo! Antes que você transforme seu celular em um risoto, saiba que o arroz pode piorar o problema.",
+  "dur": 6.367,
+  "sr": 24000
+ },
+ "s3_iago": {
+  "who": "iago",
+  "text": "Ué... não funciona?",
+  "dur": 1.161,
+  "sr": 24000
+ },
+ "s3_narr2": {
+  "who": "narr",
+  "text": "Pequenas partículas podem entrar no conector e causar danos.",
+  "dur": 3.903,
+  "sr": 24000
+ },
+ "s4_narr": {
+  "who": "narr",
+  "text": "Desligue o aparelho, caso ainda esteja ligado. Não tente ligá-lo novamente e, principalmente, não conecte o carregador.",
+  "dur": 7.225,
+  "sr": 24000
+ },
+ "s5_narr": {
+  "who": "narr",
+  "text": "Retire a capinha, seque a parte externa com um pano macio e deixe o aparelho em um ambiente seco e ventilado.",
+  "dur": 6.379,
+  "sr": 24000
+ },
+ "s6_narr1": {
+  "who": "narr",
+  "text": "Nem pense nisso, IAgo! Nada de secador, forno ou objetos dentro do conector.",
+  "dur": 4.878,
+  "sr": 24000
+ },
+ "s6_iago": {
+  "who": "iago",
+  "text": "Ah, qual é...",
+  "dur": 0.798,
+  "sr": 24000
+ },
+ "s6_narr2": {
+  "who": "narr",
+  "text": "Parecer seco por fora não significa estar seco por dentro.",
+  "dur": 3.689,
+  "sr": 24000
+ },
+ "s7_narr": {
+  "who": "narr",
+  "text": "Se o celular ficou submerso, procure uma assistência técnica antes de tentar ligá-lo. Agir corretamente pode aumentar as chances de recuperá-lo.",
+  "dur": 8.829,
+  "sr": 24000
+ },
+ "s8_iago": {
+  "who": "iago",
+  "text": "Ufa... nunca mais!",
+  "dur": 1.186,
+  "sr": 24000
+ },
+ "s8_narr": {
+  "who": "narr",
+  "text": "Conhecendo você, eu duvido.",
+  "dur": 1.772,
+  "sr": 24000
+ }
+}

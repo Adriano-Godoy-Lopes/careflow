@@ -47,3 +47,15 @@ Estas diretrizes valem para o Episódio 001 (refação) e para todos os episódi
 - Inspecionar a infraestrutura existente, corrigir componentes defeituosos e preservar os que funcionam.
 - Personagens, cenários, objetos e animações devem ser reutilizáveis nos próximos episódios.
 - Não usar serviços pagos adicionais sem autorização do usuário.
+
+## Código do canal (pasta `iagora/`) — arquitetura reutilizável
+
+- `iagora/src/iago/` — rig 2D articulado do IAgo em SVG (`IAgo.tsx`, `pose.ts`, `reach.ts`). Poses por keyframes
+  (`poseAt`), 13 expressões, mãos, IK de braços (`armsTo`) para agarrar objetos 3D. `TECH_PAL` = variante técnico.
+- `iagora/src/three/` — cenários/objetos 3D (R3F): cozinha, loja, celular, adereços, partículas.
+- `iagora/src/scenes/` — uma cena por arquivo; `Episode.tsx` monta tudo. Cenas só dependem de cues (`lib/audio.ts`).
+- Fonte única de tempo: `iagora/tools/build_audio.py` (cenas, cues, falas, legendas, SFX e trilha sintetizados).
+  Fluxo: `python3 tools/tts.py` (vozes) → `python3 tools/build_audio.py` → `node tools/render.mjs`.
+- Camadas 2.5D: 3D traseiro → IAgo 2D → 3D dianteiro (oclusão pelo balcão) → mãos 2D por cima → overlays.
+- Ambiente sem ElevenLabs/Blender: vozes via Kokoro (local, gratuito); sem Blender (todo 3D é three.js).
+  Modelos TTS ficam em `iagora/assets/models` (ignorados no git; baixar do release `kokoro-onnx model-files-v1.0`).

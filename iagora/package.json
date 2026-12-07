@@ -1,0 +1,29 @@
+{
+  "name": "iagora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Canal IAgora? - animacao 2.5D (Remotion + React Three Fiber + SVG)",
+  "scripts": {
+    "studio": "remotion studio",
+    "audio": "python3 tools/tts.py && python3 tools/sfx.py && python3 tools/lipsync.py",
+    "still": "remotion still src/index.ts",
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@react-three/drei": "^9.114.0",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@types/react": "^18.3.32",
+    "@types/three": "^0.169.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.169.0",
+    "typescript": "^7.0.2"
+  }
+}
