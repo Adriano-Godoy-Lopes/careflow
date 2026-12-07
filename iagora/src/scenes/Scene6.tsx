@@ -9,7 +9,7 @@ import {armsTo} from '../iago/reach';
 import {Cam, camKF, project, V3} from '../lib/camera';
 import {lerp, kf, clamp, easeOut, easeBack} from '../lib/anim';
 import {IAGO_AT, HAND_Z} from '../world';
-import {mouth, scene} from '../lib/audio';
+import {mouth, mouthAny, scene, absT} from '../lib/audio';
 import {Vignette, TitleCard} from '../ui/overlays';
 import {TopHands, lc} from './util';
 
@@ -24,7 +24,7 @@ const NoIcon: React.FC<{children: React.ReactNode; label: string}> = ({children,
   </div>);
 
 export const Scene6: React.FC<{t: number}> = ({t}) => {
-  const ta = scene('s6').start + t;
+  const ta = absT('s6', t);
   const tStop = lc('s6.stop'), tTitle = lc('s6.title'), tSigh = lc('s6.sigh'), tX = lc('s6.xray');
   if (t >= tX) return <XRay t={t - tX} />;
   const cam = camKF(t, [[0, camA], [tStop, camA], [tStop + 0.5, camB], [tSigh + 1, camB], [tX, camA]]);
@@ -66,7 +66,7 @@ export const Scene6: React.FC<{t: number}> = ({t}) => {
       overlay={<><Vignette a={0.4} color={dryerOn ? '60,10,0' : '0,0,0'} />
         {t >= tTitle && <div style={{position: 'absolute', left: 0, right: 0, top: 1100, display: 'flex', justifyContent: 'center', gap: 36, opacity: clamp((t - tTitle - 0.2) / 0.3) * (1 - clamp((t - tSigh + 0.2) / 0.5)), transform: `scale(${easeBack(clamp((t - tTitle - 0.2) / 0.4))})`}}>
           <NoIcon label="SECADOR">💨</NoIcon><NoIcon label="FORNO">🔥</NoIcon><NoIcon label="OBJETOS">📎</NoIcon></div>}
-        <TitleCard n="3." text="NÃO USE CALOR" t={t} t0={tTitle} danger /></>}
+        <TitleCard text="NÃO USE CALOR" t={t} t0={tTitle} danger /></>}
     />
   );
 };

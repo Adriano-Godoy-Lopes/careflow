@@ -7,16 +7,41 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 44100; FPS = 30
 rng = np.random.default_rng(7)
 
-# ---------------- cenas (duracao ajustada as falas reais) ----------------
-SCENES = [('s1',6.5),('s2',4.5),('s3',13.5),('s4',10.5),('s5',10.0),('s6',12.0),('s7',11.0),('s8',8.0)]
+# ---------------- cenas (duracao ajustada as falas reais: take unico da ElevenLabs, ver slice_narrador.py) ----------------
+# Versao anterior (Ep.001 V2, vozes Kokoro, roteiro original) fica no historico do git (commit "Fix render corruption").
+SCENES = [('s1',6.5),('s2',5.4),('s3',15.0),('s4',9.9),('s5',12.3),('s6',8.2),('s7',8.6),('s8',11.0)]
+# ANCHORS[cena] = [(tempo NOVO local, tempo ORIGINAL local)]: dobra o tempo (linear por partes) p/ casar a animacao com a fala.
+# A animacao de cada cena e escrita no tempo original (CUES abaixo); o Episode converte novo -> original.
+ANCHORS = {
+ 's1': [(0, 0), (6.5, 6.5)],
+ 's2': [(0, 0), (2.75, 2.75), (5.4, 4.5)],
+ 's3': [(0, 0), (4.5, 3.0), (6.3, 4.7), (8.8, 8.3), (15.0, 13.5)],
+ 's4': [(0, 0), (7.0, 6.5), (8.2, 7.7), (9.9, 10.5)],
+ 's5': [(0, 0), (2.0, 1.6), (3.0, 2.3), (3.4, 2.7), (7.0, 5.0), (8.8, 6.6), (12.3, 10.0)],
+ 's6': [(0, 0), (1.0, 0.55), (2.4, 2.2), (5.4, 5.6), (6.6, 7.0), (8.2, 8.6)],
+ 's7': [(0, 0), (3.3, 3.3), (8.6, 11.0)],
+ 's8': [(0, 0), (4.7, 4.7), (6.9, 5.9), (11.0, 8.0)],
+}
 starts = {}; t = 0.0
 for k, d in SCENES: starts[k] = t; t += d
 TOTAL = t
-# posicao das falas: (id, cena, offset local em s)
-VOICE_AT = [('s1_iago','s1',2.1),('s2_iago','s2',1.5),('s3_narr1','s3',0.5),('s3_iago','s3',7.3),('s3_narr2','s3',8.9),
- ('s4_narr','s4',1.0),('s5_narr','s5',0.8),('s6_narr1','s6',0.5),('s6_iago','s6',5.8),('s6_narr2','s6',7.0),
- ('s7_narr','s7',0.8),('s8_iago','s8',0.9),('s8_narr','s8',2.9)]
-# cues de animacao/SFX (cena, offset local) -> usados por Python (SFX) e TypeScript (animacao)
+def to_old(sc, tn):
+    A_ = ANCHORS[sc]
+    for (n0, o0), (n1, o1) in zip(A_, A_[1:]):
+        if tn <= n1 or (n1, o1) == A_[-1]: return o0 + (tn - n0) / (n1 - n0) * (o1 - o0)
+def to_new(sc, to):
+    A_ = ANCHORS[sc]
+    for (n0, o0), (n1, o1) in zip(A_, A_[1:]):
+        if to <= o1 or (n1, o1) == A_[-1]: return n0 + (to - o0) / (o1 - o0) * (n1 - n0)
+NA = lambda sc, to: starts[sc] + to_new(sc, to)   # tempo absoluto (novo) de um instante do tempo original da cena
+# posicao das falas: (id, cena, offset local NOVO em s) -- a fala pode passar do fim da cena
+VOICE_AT = [('nao','s1',2.1),('eagora1','s2',1.5),('seu','s2',2.6),
+ ('oque','s3',0.3),('antes','s3',4.45),('alem','s3',9.0),
+ ('passo1','s4',0.5),('deslig','s4',1.6),('naotente','s4',4.2),
+ ('passo2','s5',0.3),('retire','s5',1.7),('passo3','s5',7.9),('deixe','s5',9.1),
+ ('nada','s6',0.9),('se','s6',6.8),
+ ('ah','s8',0.3),('ufa','s8',1.1),('nunca','s8',2.0),('qual','s8',3.8),('eagora2','s8',6.2),('tagline','s8',7.3)]
+# cues de animacao/SFX (cena, offset local ORIGINAL) -> usados por Python (SFX) e TypeScript (animacao)
 CUES = {
  's1': dict(slip=1.5, fall=1.9, splash=3.9, dive=4.35),
  's2': dict(pullout=0.0, lookcam=0.9, freeze=2.3, logo=2.75),
@@ -27,11 +52,11 @@ CUES = {
  's7': dict(walk=0.0, title=3.3, door=4.7, handoff=5.6, inspect=6.4),
  's8': dict(chime=0.2, bump=0.6, catch=1.7, shy=4.7, logo=5.9),
 }
-abs_cues = {}
+abs_cues = {}; cues_local = {}
 for sc, d in CUES.items():
-    for n, v in d.items(): abs_cues[f'{sc}.{n}'] = round(starts[sc] + v, 3)
+    for n, v in d.items(): abs_cues[f'{sc}.{n}'] = round(NA(sc, v), 3); cues_local[f'{sc}.{n}'] = v
 
-lines = json.load(open(f'{ROOT}/public/audio/lines.json'))
+lines = json.load(open(f'{ROOT}/public/audio/lines_v3.json'))
 HL = {'arroz','desligue','celular','carregador','calor','secador','forno','assistência','técnica','partículas','capinha','risoto','úmido','seco','submerso','conector','ventilado','duvido','nunca','mais'}
 
 def words_timing(text, dur, env_sil):
@@ -51,18 +76,56 @@ def words_timing(text, dur, env_sil):
         out.append([w, round(s, 3), round(e, 3)]); cur += a + b
     return out
 
+def words_timing_audio(text, y):
+    """tempo de cada palavra sobre o tempo realmente falado. Se o numero de trechos falados (separados por pausas) for igual ao de frases
+    pontuadas do texto, cada frase fica no seu trecho; senao distribui por todo o tempo falado (pausas puladas)."""
+    h = SR // 100; e = np.sqrt(np.convolve(y ** 2, np.ones(h) / h, 'same'))[::h]
+    act = e > e.max() * 10 ** (-32 / 20)
+    runs = []; s0 = None
+    for i, v in enumerate(act):
+        if v and s0 is None: s0 = i
+        if not v and s0 is not None: runs.append([s0, i]); s0 = None
+    if s0 is not None: runs.append([s0, len(act)])
+    mr = []
+    for a_, b_ in runs:
+        if mr and a_ - mr[-1][1] < 15: mr[-1][1] = b_
+        else: mr.append([a_, b_])
+    toks = text.split(); wts = [len(re.sub(r'[^\wÀ-ÿ]', '', w)) + 1.5 for w in toks]
+    phr = [[]]
+    for i, w in enumerate(toks):
+        phr[-1].append(i)
+        if re.search(r'[.!?,…]$', w) and i < len(toks) - 1: phr.append([])
+    if len(phr) == len(mr):
+        spans = [(r[0] / 100, r[1] / 100) for r in mr]
+    else:
+        cum = np.concatenate([[0], np.cumsum(act)]) / 100.0
+        spans = None
+    out = [None] * len(toks)
+    if spans:
+        for idxs, (t0, t1) in zip(phr, spans):
+            tot = sum(wts[i] for i in idxs); cur = 0.0
+            for i in idxs:
+                out[i] = [toks[i], round(t0 + cur / tot * (t1 - t0), 3), round(t0 + (cur + wts[i]) / tot * (t1 - t0), 3)]; cur += wts[i]
+    else:
+        T = cum[-1]
+        def real(ta): return float(np.searchsorted(cum, ta, 'left') - 1) / 100.0 if ta > 0 else float(np.argmax(act)) / 100.0
+        tot = sum(wts); cur = 0.0
+        for i, w in enumerate(toks):
+            out[i] = [w, round(real(cur / tot * T), 3), round(real((cur + wts[i]) / tot * T), 3)]; cur += wts[i]
+    return out
+
 # ---------------- vozes + envelopes ----------------
 voice_track = np.zeros(int(TOTAL * SR) + SR * 2)
-audio = {'fps': FPS, 'total': TOTAL, 'scenes': [], 'cues': abs_cues, 'lines': {}}
-for k, d in SCENES: audio['scenes'].append({'id': k, 'start': starts[k], 'dur': d})
+audio = {'fps': FPS, 'total': TOTAL, 'scenes': [], 'cues': abs_cues, 'cuesLocal': cues_local, 'lines': {}}
+for k, d in SCENES: audio['scenes'].append({'id': k, 'start': starts[k], 'dur': d, 'anchors': ANCHORS[k]})
 caps = []
 for id_, sc, off in VOICE_AT:
-    y, sr = sf.read(f'{ROOT}/public/audio/{id_}.wav')
+    y, sr = sf.read(f'{ROOT}/public/audio/v3/{id_}.wav')
     if sr != SR:
         n = int(len(y) * SR / sr); y = np.interp(np.linspace(0, len(y) - 1, n), np.arange(len(y)), y)
-    rms = np.sqrt(np.mean(y ** 2)); y = y * (10 ** (-17 / 20) / max(rms, 1e-6)); y = np.clip(y, -0.97, 0.97)
+    y_raw = y.copy(); rms = np.sqrt(np.mean(y ** 2)); y = y * (10 ** (-17 / 20) / max(rms, 1e-6)); y = np.clip(y, -0.97, 0.97)
     st = starts[sc] + off; dur = len(y) / SR
-    assert off + dur <= dict(SCENES)[sc] + 0.01, f'{id_} excede a cena {sc}'
+    assert st + dur <= TOTAL - 0.2, f'{id_} excede o video'
     i0 = int(st * SR); voice_track[i0:i0 + len(y)] += y
     # envelope por frame (labios)
     hop = SR // FPS; n = int(math.ceil(dur * FPS)) + 1
@@ -70,7 +133,7 @@ for id_, sc, off in VOICE_AT:
     p = np.percentile(e, 92) + 1e-6; e = np.clip(e / p, 0, 1.2) ** 0.8
     e = np.convolve(e, [0.25, 0.5, 0.25], 'same')
     who = lines[id_]['who']
-    words = words_timing(lines[id_]['text'], dur, None)
+    words = words_timing_audio(lines[id_]['text'], y_raw)
     audio['lines'][id_] = {'who': who, 'text': lines[id_]['text'], 'start': round(st, 3), 'dur': round(dur, 3),
                            'env': [round(float(v), 2) for v in e], 'words': [[w, round(st + a, 3), round(st + b, 3)] for w, a, b in words]}
     # legendas em blocos
@@ -205,13 +268,13 @@ put(sfx_track, sfx_squeak(), C('s1.slip')); put(sfx_track, sfx_slowmo(2.0), C('s
 put(sfx_track, sfx_splash(), C('s1.splash'), 1.0); put(sfx_track, sfx_plip(500), C('s1.splash') + 0.5, 0.6)
 put(sfx_track, sfx_splash(), C('s1.dive'), 0.45)
 put(sfx_track, sfx_splash(), C('s2.pullout') + 0.05, 0.5)
-for k, dt in enumerate([0.7, 1.05, 1.35, 1.8]): put(sfx_track, sfx_drip(), S['s2'] + dt, 0.8)
+for k, dt in enumerate([0.7, 1.05, 1.35, 1.8]): put(sfx_track, sfx_drip(), NA('s2', dt), 0.8)
 put(sfx_track, sfx_scratch(), C('s2.freeze')); put(sfx_track, sfx_boing(), C('s2.freeze') + 0.25, 0.7)
 put(sfx_track, sfx_sting(), C('s2.logo'), 0.95)
 put(sfx_track, sfx_pop(), C('s3.grab')); put(sfx_track, sfx_rattle(0.9), C('s3.shake'), 0.8)
 put(sfx_track, sfx_pop(), C('s3.risotto'), 1.0); put(sfx_track, sfx_boing(), C('s3.risotto') + 0.1, 0.4); put(sfx_track, sfx_pop(), C('s3.risotto_end'), 0.8)
 put(sfx_track, sfx_whoosh(0.8, 200, 2500), C('s3.macro') - 0.2, 0.8)
-put(sfx_track, sfx_rattle(1.4), S['s3'] + 9.0, 0.7); put(sfx_track, sfx_beep(3), C('s3.rice_title') + 0.1, 0.8); put(sfx_track, sfx_ding(660), C('s3.rice_title'), 1.0)
+put(sfx_track, sfx_rattle(1.4), NA('s3', 9.0), 0.7); put(sfx_track, sfx_beep(3), C('s3.rice_title') + 0.1, 0.8); put(sfx_track, sfx_ding(660), C('s3.rice_title'), 1.0)
 put(sfx_track, sfx_ding(1318), C('s4.title')); put(sfx_track, sfx_click(), C('s4.click'), 1.0); put(sfx_track, sfx_powerdown(), C('s4.off'), 0.9)
 put(sfx_track, sfx_click(), C('s4.plug'), 1.0); put(sfx_track, sfx_beep(2), C('s4.plug') + 0.15, 0.7); put(sfx_track, sfx_clatter(), C('s4.drop')); put(sfx_track, sfx_boing(), C('s4.drop') + 0.05, 0.5)
 put(sfx_track, sfx_pop(), C('s5.case')); put(sfx_track, sfx_ding(1318), C('s5.title'))
@@ -220,8 +283,8 @@ put(sfx_track, sfx_airflow(4.0), C('s5.stand'), 0.9)
 put(sfx_track, sfx_hum(C('s6.stop') - C('s6.dryer_on'), 120), C('s6.dryer_on'), 0.9); put(sfx_track, sfx_winddown(0.6), C('s6.stop'), 1.0)
 put(sfx_track, sfx_ding(1318), C('s6.title')); put(sfx_track, sfx_wah(), C('s6.sigh'), 0.9)
 put(sfx_track, sfx_whoosh(0.7, 200, 2000), C('s6.xray') - 0.1, 0.8); put(sfx_track, sfx_hum(4.5, 60), C('s6.xray'), 0.35)
-for k, dt in enumerate([7.6, 8.4, 9.1, 9.9, 10.6]): put(sfx_track, sfx_drip(), S['s6'] + dt, 0.8)
-for k in range(10): put(sfx_track, sfx_step(), S['s7'] + 0.2 + k * 0.42, 0.7 if k % 2 else 0.9)
+for k, dt in enumerate([7.6, 8.4, 9.1, 9.9, 10.6]): put(sfx_track, sfx_drip(), NA('s6', dt), 0.8)
+for k in range(10): put(sfx_track, sfx_step(), NA('s7', 0.2 + k * 0.42), 0.7 if k % 2 else 0.9)
 put(sfx_track, sfx_ding(1318), C('s7.title')); put(sfx_track, sfx_bell(), C('s7.door'), 0.9); put(sfx_track, sfx_pop(), C('s7.handoff'), 0.6); put(sfx_track, sfx_beep(4), C('s7.inspect') + 0.1, 0.7)
 put(sfx_track, sfx_chime_up(), C('s8.chime'), 0.9)
 put(sfx_track, sfx_clink(), C('s8.bump') + 0.1, 1.0); put(sfx_track, sfx_clink(), C('s8.bump') + 0.55, 0.8); put(sfx_track, sfx_clink(), C('s8.catch') - 0.15, 0.7)

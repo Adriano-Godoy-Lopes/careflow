@@ -6,7 +6,8 @@ import {IAgo} from '../iago/IAgo';
 import {poseAt, PoseKey} from '../iago/pose';
 import {armsTo} from '../iago/reach';
 import {Cam, camKF, project, unproject, V3} from '../lib/camera';
-import {cue, scene, mouth} from '../lib/audio';
+import {cue, scene, mouth, mouthAny, absT} from '../lib/audio';
+import {lc} from './util';
 import {clamp, easeIn, easeOut, kf, lerp, damped} from '../lib/anim';
 import {IAGO_AT, HAND_Z} from '../world';
 import {Vignette} from '../ui/overlays';
@@ -19,8 +20,8 @@ const camC: Cam = {pos: [0, 1.05, 2.7], target: [0, 0.82, 0.15], fov: 36};
 const SPL: V3 = [0.02, 0.5, 0.62];
 
 export const useS1 = (t: number) => {
-  const ta = scene('s1').start + t;
-  const tSlip = cue('s1.slip') - scene('s1').start, tFall = cue('s1.fall') - scene('s1').start, tSpl = cue('s1.splash') - scene('s1').start, tDive = cue('s1.dive') - scene('s1').start;
+  const ta = absT('s1', t);
+  const tSlip = lc('s1.slip'), tFall = lc('s1.fall'), tSpl = lc('s1.splash'), tDive = lc('s1.dive');
   const shake = t > tSpl ? Math.exp(-(t - tSpl) * 7) * 0.025 : 0;
   let cam = camKF(t, [[0, camA], [1.5, camA2], [1.8, camA2], [2.2, camB], [3.8, camB2], [4.6, camB2], [5.5, camC], [6.5, camC]]);
   cam = {...cam, pos: [cam.pos[0] + Math.sin(t * 70) * shake, cam.pos[1] + Math.cos(t * 83) * shake, cam.pos[2]]};
@@ -75,7 +76,7 @@ export const useS1 = (t: number) => {
     L = [lerp(hd.x - 150, w.x - 70, k) - jig, lerp(hd.y + 85, w.y - 15, k)]; R = [lerp(hd.x + 150, w.x + 70, k) + jig, lerp(hd.y + 85, w.y - 15, k)]; pose = {...pose, lHand: 'open', rHand: 'open'};
   }
   pose = armsTo(pose, cam, IAGO_AT, L, R, {elbowL: 1, elbowR: 1});
-  const m = mouth('s1_iago', ta);
+  const m = mouth('nao', ta);
   const submerged = t >= tDive + 0.3;
   const wave = t > tSpl;
   return {cam, pose, m, phone, rot, tau, tSpl, ta, tSlip, tFall, sink, submerged, shake};

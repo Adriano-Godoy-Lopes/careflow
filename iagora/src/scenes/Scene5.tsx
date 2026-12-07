@@ -71,7 +71,7 @@ export const Scene5: React.FC<{t: number}> = ({t}) => {
         <Wind t={t} t0={tStand} center={[standP[0], standP[1] + 0.17, standP[2]]} />
         {onStand && [0, 1, 2].map((i) => <Sparkle key={i} position={[standP[0] + (i - 1) * 0.07, standP[1] + 0.2 + 0.1 * ((t * 0.7 + i * 0.3) % 1), standP[2] + 0.04]} t={t + i} s={0.6} color="#fff" />)}</>}
       tops={<TopHands cam={cam} pose={pose} t={t} />}
-      overlay={<><Vignette a={0.4} /><TitleCard n="2." text="SEQUE POR FORA" t={t} t0={tTitle} /></>}
+      overlay={<><Vignette a={0.4} /><TitleCard n="2." text="SEQUE POR FORA" t={t} t0={tTitle} out={tStand + 0.3} /><TitleCard n="3." text="DEIXE SECAR" t={t} t0={tStand + 0.5} /></>}
     />
   );
 };

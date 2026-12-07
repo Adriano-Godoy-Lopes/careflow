@@ -1,0 +1,191 @@
+{
+ "nao": {
+  "who": "iago",
+  "text": "Não, não, não!",
+  "dur": 1.78,
+  "src": [
+   0.0,
+   1.78
+  ]
+ },
+ "eagora1": {
+  "who": "iago",
+  "text": "E agora?",
+  "dur": 0.88,
+  "src": [
+   1.96,
+   2.84
+  ]
+ },
+ "seu": {
+  "who": "narr",
+  "text": "Seu celular caiu na água? Calma.",
+  "dur": 2.25,
+  "src": [
+   3.04,
+   5.29
+  ]
+ },
+ "oque": {
+  "who": "narr",
+  "text": "O que você fizer nos próximos minutos pode fazer toda diferença.",
+  "dur": 3.9,
+  "src": [
+   5.4,
+   9.3
+  ]
+ },
+ "antes": {
+  "who": "narr",
+  "text": "Antes de tudo, esqueça o arroz.",
+  "dur": 2.4,
+  "src": [
+   9.44,
+   11.84
+  ]
+ },
+ "alem": {
+  "who": "narr",
+  "text": "Além de não resolver o problema, pequenas partículas podem entrar no aparelho e causar ainda mais danos.",
+  "dur": 5.86,
+  "src": [
+   11.91,
+   17.77
+  ]
+ },
+ "passo1": {
+  "who": "narr",
+  "text": "Primeiro passo.",
+  "dur": 0.915,
+  "src": [
+   17.88,
+   18.8
+  ]
+ },
+ "deslig": {
+  "who": "narr",
+  "text": "Desligue imediatamente o celular.",
+  "dur": 2.41,
+  "src": [
+   18.83,
+   21.24
+  ]
+ },
+ "naotente": {
+  "who": "narr",
+  "text": "Não tente ligá-lo e, principalmente, não coloque para carregar.",
+  "dur": 4.03,
+  "src": [
+   21.3,
+   25.33
+  ]
+ },
+ "passo2": {
+  "who": "narr",
+  "text": "Segundo passo.",
+  "dur": 1.07,
+  "src": [
+   25.48,
+   26.55
+  ]
+ },
+ "retire": {
+  "who": "narr",
+  "text": "Retire a capinha e seque cuidadosamente a parte externa do aparelho com um pano macio e seco.",
+  "dur": 5.92,
+  "src": [
+   26.66,
+   32.58
+  ]
+ },
+ "passo3": {
+  "who": "narr",
+  "text": "Terceiro passo.",
+  "dur": 1.01,
+  "src": [
+   32.76,
+   33.77
+  ]
+ },
+ "deixe": {
+  "who": "narr",
+  "text": "Deixe o celular em um local seco e ventilado.",
+  "dur": 2.81,
+  "src": [
+   33.84,
+   36.65
+  ]
+ },
+ "nada": {
+  "who": "narr",
+  "text": "Nada de secador de cabelo, forno ou objetos dentro da entrada do carregador.",
+  "dur": 4.81,
+  "src": [
+   36.73,
+   41.54
+  ]
+ },
+ "se": {
+  "who": "narr",
+  "text": "Se o aparelho ficou submerso ou apresentar problemas, procure uma assistência técnica especializada.",
+  "dur": 5.49,
+  "src": [
+   41.65,
+   47.14
+  ]
+ },
+ "ah": {
+  "who": "iago",
+  "text": "Ah...",
+  "dur": 0.61,
+  "src": [
+   47.33,
+   47.94
+  ]
+ },
+ "ufa": {
+  "who": "iago",
+  "text": "Ufa...",
+  "dur": 0.74,
+  "src": [
+   47.97,
+   48.71
+  ]
+ },
+ "nunca": {
+  "who": "iago",
+  "text": "Nunca mais!",
+  "dur": 1.5,
+  "src": [
+   48.87,
+   50.37
+  ]
+ },
+ "qual": {
+  "who": "narr",
+  "text": "Qual será o próximo problema do IAgo?",
+  "dur": 2.2,
+  "src": [
+   50.49,
+   52.69
+  ]
+ },
+ "eagora2": {
+  "who": "narr",
+  "text": "E agora?",
+  "dur": 0.94,
+  "src": [
+   52.82,
+   53.76
+  ]
+ },
+ "tagline": {
+  "who": "narr",
+  "text": "Um problema. Uma pergunta. Uma solução.",
+  "dur": 2.87,
+  "src": [
+   53.84,
+   56.71
+  ]
+ }
+}

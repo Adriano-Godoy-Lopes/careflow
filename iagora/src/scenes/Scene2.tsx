@@ -8,7 +8,7 @@ import {IAgo} from '../iago/IAgo';
 import {poseAt, PoseKey} from '../iago/pose';
 import {armsTo} from '../iago/reach';
 import {Cam, camKF, project, V3} from '../lib/camera';
-import {cue, scene, mouth} from '../lib/audio';
+import {cue, scene, mouth, mouthAny, absT} from '../lib/audio';
 import {clamp, easeBack, easeOut, kf, lerp} from '../lib/anim';
 import {IAGO_AT, HAND_Z} from '../world';
 import {Vignette, Flash, LogoText, Rays} from '../ui/overlays';
@@ -21,7 +21,7 @@ const cam2: Cam = {pos: [0.0, 0.98, 2.15], target: [0, 0.9, 0.08], fov: 34};
 export const Scene2: React.FC<{t: number}> = ({t: tr}) => {
   const tf = lc('s2.freeze'), tl = lc('s2.logo');
   const t = Math.min(tr, tf); // congelamento
-  const ta = scene('s2').start + t;
+  const ta = absT('s2', t);
   const cam = camKF(t, [[0, cam0], [0.9, cam1], [tf, cam2]]);
   const k = clamp(t / 0.9); const e = easeOut(k);
   const sway = Math.sin(t * 2.4) * 0.008;
@@ -40,7 +40,7 @@ export const Scene2: React.FC<{t: number}> = ({t: tr}) => {
   const L: [number, number] = t < 0.8 ? [pp.x - 0.075 * pp.s, pp.y + 0.05 * pp.s] : [lerp(pp.x - 0.075 * pp.s, hipL[0], easeOut(clamp((t - 0.8) / 0.4))), lerp(pp.y + 0.05 * pp.s, hipL[1], easeOut(clamp((t - 0.8) / 0.4)))];
   const R: [number, number] = [pp.x + 0.0 * pp.s, pp.y + 0.07 * pp.s];
   pose = armsTo({...pose, lHand: t < 0.8 ? 'grip' : 'open', rHand: 'grip'}, cam, IAGO_AT, L, R, {elbowL: 1, elbowR: 1});
-  const m = mouth('s2_iago', ta);
+  const m = mouth('eagora1', ta);
   const qm = tr >= tf ? easeBack(clamp((tr - tf) / 0.35)) : 0;
   const p2 = {...pose, qmark: qm, sparks: qm};
   const flash = tr >= tf ? Math.max(0, 0.55 - (tr - tf) * 3) : 0;

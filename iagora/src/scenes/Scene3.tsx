@@ -8,7 +8,7 @@ import {IAgo} from '../iago/IAgo';
 import {poseAt, PoseKey} from '../iago/pose';
 import {armsTo} from '../iago/reach';
 import {Cam, camKF, project, V3} from '../lib/camera';
-import {cue, scene, mouth} from '../lib/audio';
+import {cue, scene, mouth, mouthAny, absT} from '../lib/audio';
 import {clamp, easeBack, easeOut, kf, lerp, rng} from '../lib/anim';
 import {IAGO_AT, HAND_Z} from '../world';
 import {Vignette, TitleCard} from '../ui/overlays';
@@ -19,7 +19,7 @@ const camB: Cam = {pos: [-0.1, 0.95, 2.35], target: [-0.1, 0.84, 0.1], fov: 34};
 const BOWL: V3 = [-0.3, 0.5, 0.66];
 
 export const Scene3: React.FC<{t: number}> = ({t}) => {
-  const ta = scene('s3').start + t; const tm = lc('s3.macro');
+  const ta = absT('s3', t); const tm = lc('s3.macro');
   if (t >= tm) return <Macro t={t - tm} />;
   const cam = camKF(t, [[0, camA], [3, camB], [tm, camA]]);
   const tg0 = lc('s3.risotto'), tg1 = lc('s3.risotto_end');

@@ -7,7 +7,7 @@ import {armsTo} from '../iago/reach';
 import {Cam, camKF, project, V3} from '../lib/camera';
 import {lerp, clamp, easeOut, easeInOut, easeBack, damped, kf} from '../lib/anim';
 import {HAND_Z} from '../world';
-import {mouth, scene} from '../lib/audio';
+import {A, mouth, mouthAny, scene, absT} from '../lib/audio';
 import {LogoText, Rays} from '../ui/overlays';
 import {lc, sp} from './util';
 import {ShopStage, TECH_AT, IA_SHOP_AT, IA_X, TE_X, GLASS_X} from './Shop';
@@ -16,7 +16,7 @@ const cam0: Cam = {pos: [0.02, 1.0, 3.1], target: [0.02, 0.9, 0.1], fov: 36};
 const cam1: Cam = {pos: [-0.06, 0.98, 2.95], target: [-0.08, 0.9, 0.1], fov: 34};
 
 export const Scene8: React.FC<{t: number}> = ({t}) => {
-  const ta = scene('s8').start + t;
+  const ta = absT('s8', t);
   const tChime = lc('s8.chime'), tBump = lc('s8.bump'), tCatch = lc('s8.catch'), tShy = lc('s8.shy'), tLogo = lc('s8.logo');
   const cam = camKF(t, [[0, cam0], [1.0, cam0], [2.4, cam1], [tShy + 0.8, cam1]]);
   const techHold: V3 = [TE_X - 0.1, 0.64, HAND_Z + 0.08], iaHold: V3 = [IA_X + 0.08, 0.6, HAND_Z + 0.08];
@@ -49,7 +49,7 @@ export const Scene8: React.FC<{t: number}> = ({t}) => {
     t < 0.7 ? [project(cam, phone).x + 0.075 * project(cam, phone).s, project(cam, phone).y + 0.03 * project(cam, phone).s] : [project(cam, [TE_X + 0.26, 0.56, HAND_Z]).x, project(cam, [TE_X + 0.26, 0.56, HAND_Z]).y]);
   const u = Math.max(0, t - tBump); const tilt = t < tBump ? 0 : t < tCatch ? -0.9 * Math.sin(Math.min(1, u / 0.5) * Math.PI / 2) * (1 - 0.0 * u) + 0.3 * Math.sin(u * 12) * 0.2 : -0.9 * Math.exp(-(t - tCatch) * 6) * Math.cos((t - tCatch) * 14);
   const wob = Math.sin(t * 14) * 0.35 * Math.exp(-Math.max(0, t - tBump) * 1.4) * (t > tBump ? 1 : 0);
-  const m = mouth('s8_iago', ta);
+  const m = mouthAny(['ah', 'ufa', 'nunca'], ta);
   const logoK = clamp((t - tLogo) / 0.5), fade = clamp((t - (tLogo - 0.1)) / 0.45);
   return (
     <ShopStage t={t} cam={cam} ia={ia} tech={tech} iaMouth={m}
@@ -61,8 +61,9 @@ export const Scene8: React.FC<{t: number}> = ({t}) => {
           <AbsoluteFill style={{opacity: fade}}><Rays t={t} a={0.22} /></AbsoluteFill>
           <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-start', paddingTop: 520, display: 'flex', flexDirection: 'column', opacity: logoK}}>
             <div style={{transform: `scale(${easeBack(logoK)}) rotate(${(1 - logoK) * 6}deg)`}}><LogoText size={215} /></div>
-            <div style={{marginTop: 70, fontFamily: 'Montserrat', fontWeight: 800, fontStyle: 'italic', fontSize: 62, color: '#fff', textAlign: 'center', lineHeight: 1.25, opacity: clamp((t - tLogo - 0.4) / 0.5), transform: `translateY(${(1 - clamp((t - tLogo - 0.4) / 0.5)) * 30}px)`, textShadow: '0 4px 0 #000'}}>
-              Um problema. Uma pergunta.<br />Uma <span style={{color: '#FFC107', fontWeight: 900}}>solução.</span></div>
+            <div style={{marginTop: 70, fontFamily: 'Montserrat', fontWeight: 800, fontStyle: 'italic', fontSize: 62, color: '#fff', textAlign: 'center', lineHeight: 1.3, textShadow: '0 4px 0 #000'}}>
+              {[['Um problema.', 0], ['Uma pergunta.', 2], ['Uma <b>solução.</b>', 4]].map(([txt, wi], i) => { const k = clamp((ta - A.lines.tagline.words[wi as number][1] + 0.05) / 0.3); return <div key={i} style={{opacity: k, transform: `translateY(${(1 - k) * 30}px)`}} dangerouslySetInnerHTML={{__html: (txt as string).replace('<b>', '<b style="color:#FFC107;font-weight:900">')}} />; })}
+            </div>
           </AbsoluteFill>
         </>}
       </>} />

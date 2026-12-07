@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {A, FPS, scene} from './lib/audio';
+import {A, FPS, scene, warp} from './lib/audio';
 import {Scene1} from './scenes/Scene1';
 import {Scene2} from './scenes/Scene2';
 import {Scene3} from './scenes/Scene3';
@@ -14,7 +14,7 @@ import {clamp} from './lib/anim';
 import {FontGate} from './three/common';
 
 const SC: Record<string, React.FC<{t: number}>> = {s1: Scene1, s2: Scene2, s3: Scene3, s4: Scene4, s5: Scene5, s6: Scene6, s7: Scene7, s8: Scene8};
-const Local: React.FC<{id: string}> = ({id}) => { const f = useCurrentFrame(); const C = SC[id]; return <C t={f / FPS} />; };
+const Local: React.FC<{id: string}> = ({id}) => { const f = useCurrentFrame(); const C = SC[id]; return <C t={warp(id, f / FPS)} />; };
 /** transicao: faixa amarela diagonal cobre o corte */
 const Wipe: React.FC<{frame: number; at: number}> = ({frame, at}) => {
   const d = frame - at; if (d < -5 || d > 5) return null;

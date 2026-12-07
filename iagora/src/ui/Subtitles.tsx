@@ -6,7 +6,7 @@ const KEY = new Set(['arroz', 'desligue', 'carregador', 'calor', 'secador', 'for
 const norm = (w: string) => w.toLowerCase().replace(/[,]/g, '');
 export const Subtitles: React.FC<{ta: number}> = ({ta}) => {
   const c = A.captions.find((x) => ta >= x.start - 0.05 && ta <= x.end + 0.28);
-  if (!c) return null;
+  if (!c || c.start >= A.lines.tagline.start - 0.1) return null;
   const k = easeBack(clamp((ta - c.start + 0.05) / 0.18));
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top: 1330, display: 'flex', justifyContent: 'center', transform: `scale(${0.88 + 0.12 * k})`, opacity: clamp((ta - c.start + 0.05) / 0.08)}}>
