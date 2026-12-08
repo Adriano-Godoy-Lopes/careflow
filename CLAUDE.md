@@ -65,3 +65,14 @@ Estas diretrizes valem para o Episódio 001 (refação) e para todos os episódi
 `/iagora-short`, `/iagora-longo`, `/iagora-audio`, `/iagora-qa`, `/iagora-render`. Seguir daqui para frente:
 audio-first, prévia 540x960 antes do render final, QA obrigatório (não declarar ter assistido/ouvido o que só foi amostrado),
 nunca publicar automaticamente e nunca sobrescrever versões anteriores.
+
+## Série "IAgo: Sozinho no Mundo" (briefing recebido; produção aguarda a próxima mensagem do usuário)
+- Série de episódios interligados de ficção, mistério e sobrevivência. Usar as Skills do IAgora Studio e a infraestrutura do EP.001.
+- Formato: vertical 9:16 1080x1920, 30 FPS, MP4, 2.5D híbrido. **Duração determinada pelos áudios fornecidos** (não forçar 65–80 s).
+- Referência visual obrigatória: `iagora/assets/serie_sozinho_no_mundo/referencia_visual.png` (personagens, cenários, iluminação, objetos, enquadramentos).
+  IAgo em 2D, fiel à ficha oficial; ambientes e objetos em 3D estilizado, com profundidade, sombras, perspectiva e luz cinematográfica.
+- Atmosfera: mundo aparentemente intacto, porém deserto (sem pessoas, veículos em movimento ou personagens secundários). Evolui de tranquilidade para estranhamento, solidão e suspense.
+- Usar atuação corporal, expressões, sincronização labial, câmera e interação com objetos. Proibido apresentação de slides.
+- Áudio: usar EXCLUSIVAMENTE as vozes oficiais já disponibilizadas no projeto; NÃO gerar novas falas. Animação segue a duração real dos áudios.
+  Legendas reproduzem exatamente as palavras pronunciadas, sem alterações. Trilha de suspense discreta, silêncio ambiental, SFX coerentes.
+- Preservar e organizar cenários e objetos produzidos: serão reutilizados nos próximos episódios.
