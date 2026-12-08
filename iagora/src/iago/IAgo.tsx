@@ -90,8 +90,17 @@ const HAIR_BACK = 'M -106 -6 Q -122 -70 -86 -100 Q -86 -150 -44 -138 Q -30 -176 
 const HAIR_FRONT = 'M -103 -14 Q -114 -92 -72 -108 Q -58 -150 -22 -128 Q 6 -170 36 -126 Q 76 -148 88 -102 Q 120 -82 102 -14 Q 98 -40 84 -48 L 78 -34 L 62 -64 L 46 -56 L 30 -84 L 14 -60 L 0 -76 L -16 -58 L -30 -74 L -44 -56 L -58 -70 L -70 -52 L -82 -52 Q -94 -44 -103 -14 Z';
 const HAIR_SHORT = 'M -100 -22 Q -108 -112 -50 -130 Q 0 -150 52 -128 Q 108 -108 100 -22 Q 90 -56 64 -66 Q 0 -86 -64 -66 Q -90 -56 -100 -22 Z';
 
-const Head: React.FC<{p: Pose; t: number; pal: Palette; mouth: number; neck: Pt}> = ({p, t, pal, mouth, neck}) => {
+const Head: React.FC<{p: Pose; t: number; pal: Palette; mouth: number; neck: Pt; back?: boolean}> = ({p, t, pal, mouth, neck, back}) => {
   const yaw = p.yaw * 7;
+  if (back) return (
+    <g transform={`translate(${neck[0]} ${neck[1]}) rotate(${p.hTilt}) translate(0 ${G.HEADY})`}>
+      {[-1, 1].map((s) => <ellipse key={s} cx={s * 97} cy={10} rx={12} ry={19} fill={C.skin} stroke={C.out} strokeWidth={4.5} />)}
+      <path d={HAIR_BACK} fill={pal.hair} stroke={C.out} strokeWidth={OUT} strokeLinejoin="round" />
+      <path d="M -97 -8 Q -99 -50 -60 -72 Q 0 -90 60 -72 Q 99 -50 97 -8 Q 98 40 70 70 Q 40 92 0 92 Q -40 92 -70 70 Q -98 40 -97 -8 Z" fill={pal.hair} stroke={C.out} strokeWidth={OUT + 0.5} strokeLinejoin="round" />
+      <path d="M -70 -60 Q -40 -92 -6 -66 Q 30 -96 62 -60 Q 80 -30 70 10 Q 40 40 0 44 Q -44 40 -72 8 Q -82 -30 -70 -60 Z" fill={pal.hair} stroke={C.out} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M -60 -96 Q -30 -122 -6 -98 M 28 -106 Q 52 -120 70 -92 M -80 -40 Q -60 -70 -40 -58" stroke={pal.hairHi} strokeWidth={7} fill="none" strokeLinecap="round" />
+    </g>
+  );
   return (
     <g transform={`translate(${neck[0]} ${neck[1]}) rotate(${p.hTilt + p.lean * -0.0}) translate(0 ${G.HEADY})`}>
       {/* cabelo atras */}
@@ -123,7 +132,7 @@ const Shoe: React.FC<{x: number; y: number; ang: number; side: number; pal: Pale
   </g>
 );
 
-export const IAgo: React.FC<{cam: Cam; at: V3; pose: Pose; t: number; mouth?: number; pal?: Palette; only?: 'hands'; shadow?: boolean; scaleMul?: number; rim?: boolean; opacity?: number; clipY?: number}> = ({cam, at, pose, t, mouth = 0, pal = IAGO_PAL, only, shadow = true, scaleMul = 1, rim = true, opacity = 1, clipY}) => {
+export const IAgo: React.FC<{cam: Cam; at: V3; pose: Pose; t: number; mouth?: number; back?: boolean; pack?: boolean; logo?: boolean; pal?: Palette; only?: 'hands'; shadow?: boolean; scaleMul?: number; rim?: boolean; opacity?: number; clipY?: number}> = ({cam, at, pose, t, mouth = 0, back = false, pack = false, logo = false, pal = IAGO_PAL, only, shadow = true, scaleMul = 1, rim = true, opacity = 1, clipY}) => {
   const pl = placement(cam, at, pose, scaleMul); const sv = pl.sv; const {pr, S} = pl;
   const f = pose.facing;
   const armW = 40;
@@ -160,11 +169,13 @@ export const IAgo: React.FC<{cam: Cam; at: V3; pose: Pose; t: number; mouth?: nu
             <path d="M -62 -10 Q 0 10 62 -10 L 64 36 Q 0 54 -64 36 Z" fill={pal.pants} stroke={C.out} strokeWidth={OUT} strokeLinejoin="round" />
             {/* tronco */}
             <g transform={`rotate(${pose.lean})`}>
+              {pack && !back && <g><rect x={-84} y={-132} width={168} height={118} rx={26} fill="#8a5a2e" stroke={C.out} strokeWidth={OUT} /><rect x={-84} y={-60} width={168} height={46} rx={16} fill="#a56d37" stroke={C.out} strokeWidth={4} /></g>}
               <path d="M -60 -148 Q 0 -168 60 -148 Q 82 -136 78 -104 L 70 4 Q 0 24 -70 4 L -78 -104 Q -82 -136 -60 -148 Z" fill={pal.hood} stroke={C.out} strokeWidth={OUT} strokeLinejoin="round" />
-              {pal.coat ? (<g><path d="M 0 -150 L 0 6" stroke="#aaa" strokeWidth={3} /><path d="M -30 -150 L 0 -108 L 30 -150" fill="#e8e8e4" stroke={C.out} strokeWidth={4} /><rect x={28} y={-90} width={34} height={22} rx={4} fill={C.y} stroke={C.out} strokeWidth={3} /><rect x={-60} y={-40} width={44} height={36} rx={4} fill="none" stroke="#bbb" strokeWidth={3} /></g>) : (<g>
+              {pal.coat ? (<g><path d="M 0 -150 L 0 6" stroke="#aaa" strokeWidth={3} /><path d="M -30 -150 L 0 -108 L 30 -150" fill="#e8e8e4" stroke={C.out} strokeWidth={4} /><rect x={28} y={-90} width={34} height={22} rx={4} fill={C.y} stroke={C.out} strokeWidth={3} /><rect x={-60} y={-40} width={44} height={36} rx={4} fill="none" stroke="#bbb" strokeWidth={3} /></g>) : back ? (<g><path d="M -50 -150 Q 0 -178 50 -150 Q 56 -128 40 -116 Q 0 -104 -40 -116 Q -56 -128 -50 -150 Z" fill={pal.hood} stroke={C.out} strokeWidth={OUT} strokeLinejoin="round" /><path d="M -64 -110 Q -66 -60 -66 -20 M 64 -110 Q 66 -60 66 -20" stroke={pal.hoodHi} strokeWidth={4} fill="none" strokeLinecap="round" />{pack && <g><rect x={-66} y={-124} width={132} height={124} rx={24} fill="#8a5a2e" stroke={C.out} strokeWidth={OUT} /><rect x={-50} y={-60} width={100} height={48} rx={12} fill="#a56d37" stroke={C.out} strokeWidth={4} /><path d="M -50 -36 h 100" stroke={C.out} strokeWidth={4} /><rect x={-18} y={-120} width={36} height={14} rx={6} fill="#5d3c1d" stroke={C.out} strokeWidth={3} /></g>}</g>) : (<g>
                 <ellipse cx={0} cy={-150} rx={58} ry={19} fill="#0c0c0c" stroke={C.out} strokeWidth={OUT} />
                 <ellipse cx={0} cy={-142} rx={30} ry={13} fill={C.skin} stroke={C.out} strokeWidth={4} />
                 <path d="M -16 -138 Q -22 -108 -18 -92 M 16 -138 Q 22 -108 18 -92" stroke="#9a9a9e" strokeWidth={5} fill="none" strokeLinecap="round" /><circle cx={-18} cy={-90} r={4.5} fill="#cfcfd2" /><circle cx={18} cy={-90} r={4.5} fill="#cfcfd2" />
+                {logo && <path d="M 18 -104 L 18 -76 L 42 -90 Z" fill={C.y} stroke={C.out} strokeWidth={3} strokeLinejoin="round" />}
                 <path d="M -52 -50 Q 0 -66 52 -50 L 62 -2 Q 0 14 -62 -2 Z" fill="#101012" stroke={pal.hoodHi} strokeWidth={4} strokeLinejoin="round" />
                 <path d="M -52 -50 L -62 -2 M 52 -50 L 62 -2 M -64 -110 Q -66 -60 -66 -20 M 64 -110 Q 66 -60 66 -20" stroke={pal.hoodHi} strokeWidth={4} fill="none" strokeLinecap="round" />
               </g>)}
@@ -175,7 +186,7 @@ export const IAgo: React.FC<{cam: Cam; at: V3; pose: Pose; t: number; mouth?: nu
               <Limb pts={[[a.wr[0] - (a.wr[0] - a.el[0]) * 0.16, a.wr[1] - (a.wr[1] - a.el[1]) * 0.16], a.wr]} w={armW - 3} fill={pal.coat ? '#dcdcd8' : pal.hoodHi} />
             </g>))}
             {hands}
-            <Head p={pose} t={t} pal={pal} mouth={mouth} neck={sv.neck} />
+            <Head p={pose} t={t} pal={pal} mouth={mouth} neck={sv.neck} back={back} />
           </>)}
         </g>
         {!only && <g>

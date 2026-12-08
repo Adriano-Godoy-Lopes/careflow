@@ -10,8 +10,11 @@ import {Scene6} from './scenes/Scene6';
 import {Scene7} from './scenes/Scene7';
 import {Scene8} from './scenes/Scene8';
 import {Thumbnail} from './Thumbnail';
+import {ThumbP01} from './p01/Thumb';
 import {FPS, scene, TOTAL_FRAMES} from './lib/audio';
 import {FontGate} from './three/common';
+import {P01Episode} from './p01/Episode';
+import {P_FRAMES} from './p01/audio';
 import {Vinheta, VINHETA_FPS, VINHETA_DUR} from './Vinheta';
 
 const mk = (C: React.FC<{t: number}>) => () => { const f = useCurrentFrame(); return <FontGate><C t={f / FPS} /></FontGate>; };
@@ -20,5 +23,7 @@ export const Root = () => <>
   <Composition id="Episode" component={Episode} width={1080} height={1920} fps={FPS} durationInFrames={TOTAL_FRAMES} />
   {S.map(([id, C, sid]) => <Composition key={id} id={id} component={mk(C)} width={1080} height={1920} fps={FPS} durationInFrames={Math.round(scene(sid).dur * FPS)} />)}
   <Composition id="Vinheta" component={Vinheta} width={1080} height={1920} fps={VINHETA_FPS} durationInFrames={Math.round(VINHETA_DUR * VINHETA_FPS)} />
+  <Composition id="SozinhoP01" component={P01Episode} width={1080} height={1920} fps={30} durationInFrames={P_FRAMES} />
+  <Composition id="ThumbP01" component={() => <FontGate><ThumbP01 /></FontGate>} width={1080} height={1920} fps={FPS} durationInFrames={1} />
   <Composition id="Thumbnail" component={() => <FontGate><Thumbnail /></FontGate>} width={1080} height={1920} fps={FPS} durationInFrames={1} />
 </>;
