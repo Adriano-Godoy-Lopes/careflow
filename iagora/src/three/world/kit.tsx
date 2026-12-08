@@ -15,7 +15,7 @@ export const Plane: React.FC<{p: V3; s: [number, number]; c?: string; r?: V3; ma
   <mesh position={p} rotation={r}><planeGeometry args={s} />{basic ? <meshBasicMaterial color={c} map={map} transparent={opacity !== undefined} opacity={opacity ?? 1} /> : <meshStandardMaterial color={c} map={map} roughness={0.9} />}</mesh>
 );
 
-export type Tod = {sky: [string, string, string]; sun: string; sunY: number; amb: string; ambI: number; key: string; keyI: number; rim: string; fog: string; win: number; lamp: number};
+export type Tod = {sky: [string, string, string]; sun: string; sunY: number; amb: string; ambI: number; key: string; keyI: number; rim: string; fog: string; win: number; lamp: number; off?: boolean};
 export const TOD: Record<'morning' | 'noon' | 'dusk' | 'night', Tod> = {
   morning: {sky: ['#ffb36b', '#ffd9a0', '#7fb2d9'], sun: '#fff1c2', sunY: 0.28, amb: '#ffe8cc', ambI: 0.75, key: '#ffd9a0', keyI: 2.2, rim: '#FFC107', fog: '#f2c9a0', win: 0.1, lamp: 0},
   noon: {sky: ['#8ec5f0', '#cfe8fa', '#eaf4fb'], sun: '#ffffff', sunY: 0.8, amb: '#fff', ambI: 0.9, key: '#fff7ea', keyI: 2.2, rim: '#FFC107', fog: '#d8e6f0', win: 0.05, lamp: 0},
@@ -46,7 +46,7 @@ export const Sky: React.FC<{tod: Tod; z?: number; w?: number; h?: number; y?: nu
 export const facadeTex = (seed: number, cols: number, rows: number, wall: string, tod: Tod, litBias = 0) => canvasTex(256, 512, (c, W, H) => {
   c.fillStyle = wall; c.fillRect(0, 0, W, H); const r = rng(seed); const cw = W / cols, rh = H / rows;
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-    const lit = r() < tod.win + litBias; c.fillStyle = lit ? (r() > 0.3 ? '#ffd27a' : '#ffe9b0') : (tod.win > 0.3 ? '#141a2a' : '#6f8ea8'); c.fillRect(i * cw + cw * 0.18, j * rh + rh * 0.2, cw * 0.64, rh * 0.6);
+    const lit = !tod.off && r() < tod.win + litBias; c.fillStyle = lit ? (r() > 0.3 ? '#ffd27a' : '#ffe9b0') : (tod.win > 0.3 ? '#141a2a' : '#6f8ea8'); c.fillRect(i * cw + cw * 0.18, j * rh + rh * 0.2, cw * 0.64, rh * 0.6);
     c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(i * cw + cw * 0.18, j * rh + rh * 0.2, cw * 0.64, 3);
   }
   c.strokeStyle = 'rgba(0,0,0,0.18)'; for (let j = 0; j < rows; j++) { c.beginPath(); c.moveTo(0, j * rh); c.lineTo(W, j * rh); c.stroke(); }
@@ -55,7 +55,7 @@ export const Building: React.FC<{p: V3; s: V3; seed?: number; wall?: string; tod
   const tex = useMemo(() => facadeTex(seed, cols, rows ?? Math.max(4, Math.round(s[1] * 5)), wall, tod, litBias), [seed, tod, wall, cols, rows, s[1], litBias]);
   return (
     <group position={p}>
-      <mesh position={[0, s[1] / 2, 0]}><boxGeometry args={s} /><meshStandardMaterial color="#fff" map={tex} roughness={0.85} emissiveMap={tex} emissive={tod.win > 0.3 ? '#ffffff' : '#000'} emissiveIntensity={tod.win > 0.3 ? 0.55 : 0} /></mesh>
+      <mesh position={[0, s[1] / 2, 0]}><boxGeometry args={s} /><meshStandardMaterial color="#fff" map={tex} roughness={0.85} emissiveMap={tex} emissive={tod.win > 0.3 && !tod.off ? '#ffffff' : '#000'} emissiveIntensity={tod.win > 0.3 && !tod.off ? 0.55 : 0} /></mesh>
       {rooftop && <mesh position={[0, s[1] + 0.03, 0]}><boxGeometry args={[s[0] * 1.02, 0.06, s[2] * 1.02]} /><meshStandardMaterial color="#3a3d45" /></mesh>}
     </group>
   );

@@ -11,7 +11,7 @@ import {pscene, iagoMouth, P} from './audio';
 import {Grade} from './ui';
 import {walkLegs} from './util';
 
-const mix = (a: Tod, b: Tod, k: number): Tod => ({...(k < 0.5 ? a : b), ambI: lerp(a.ambI, b.ambI, k), keyI: lerp(a.keyI, b.keyI, k), lamp: lerp(a.lamp, b.lamp, k)});
+const mix = (a: Tod, b: Tod, k: number): Tod => ({...(k < 0.5 ? a : b), off: true, lamp: 0, ambI: lerp(a.ambI, b.ambI, k), keyI: lerp(a.keyI, b.keyI, k)});
 const dip = (t: number, cuts: number[], w = 0.12) => Math.max(0, ...cuts.map((c) => 1 - Math.abs(t - c) / w));
 const Dip: React.FC<{a: number}> = ({a}) => (a > 0.01 ? <div style={{position: 'absolute', inset: 0, background: '#000', opacity: a}} /> : null);
 
@@ -101,7 +101,7 @@ export const G9: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-const NIGHT = TOD.night;
+const NIGHT: Tod = {...TOD.night, off: true, lamp: 0, ambI: 0.5}; // cidade sem energia: so o predio misterioso tem luz
 /** CENA 9 — SEM SINAL / BARULHO (noite, barulho no predio, a decisao) : 31.7 a 43.0 s */
 export const G10: React.FC<{t: number}> = ({t}) => {
   const ta = pscene('p10').start + t;
@@ -147,8 +147,8 @@ export const G10: React.FC<{t: number}> = ({t}) => {
 export const G11: React.FC<{t: number}> = ({t}) => {
   const d = pscene('p11').dur;
   const pulse = 0.85 + 0.15 * Math.sin(t * 2.3) * Math.sin(t * 0.7);
-  const cam = camKF(t, [[0, {pos: [0.0, 0.95, 3.6], target: [0.1, 0.9, -6], fov: 36}], [d, {pos: [0.1, 0.9, 1.9], target: [0.2, 0.95, -6], fov: 32}]]);
-  const at: V3 = [-0.6, 0, lerp(0.8, -0.7, easeInOut(clamp(t / d)))];
+  const cam = camKF(t, [[0, {pos: [0.0, 1.0, 4.4], target: [0.1, 0.95, -6], fov: 36}], [d, {pos: [0.1, 0.95, 2.9], target: [0.2, 1.0, -6], fov: 34}]]);
+  const at: V3 = [-0.35, 0, lerp(0.8, -0.2, easeInOut(clamp(t / d)))];
   const wl = walkLegs(t, 0.9);
   const pose = {...poseAt(t, [[0, {expr: 'worried', lean: 3}], [3, {expr: 'confused', hTilt: 4}], [6, {expr: 'thinking', hTilt: -3}], [d, {expr: 'worried', lean: 5, sweat: 0.4}]]), ...wl, lA: -9 + wl.rhip * 0.5, rA: 9 + wl.lhip * 0.5};
   return (

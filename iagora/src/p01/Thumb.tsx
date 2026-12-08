@@ -8,7 +8,7 @@ import {Cam} from '../lib/camera';
 import {Grade} from './ui';
 
 export const ThumbP01: React.FC = () => {
-  const N = TOD.night; const cam: Cam = {pos: [0.0, 0.95, 3.4], target: [0.1, 0.95, -6], fov: 36};
+  const N = {...TOD.night, off: true, lamp: 0}; const cam: Cam = {pos: [0.0, 0.95, 3.4], target: [0.1, 0.95, -6], fov: 36};
   const pose = poseAt(0, [[0, {expr: 'scared', sweat: 0.8, hTilt: 4}]]);
   return (
     <Stage cam={cam} lights={<TodLights tod={{...N, ambI: 0.4, keyI: 0.5}} extra={<pointLight position={[0.35, 0.9, -5.6]} intensity={2.6} distance={5} color="#ffc660" />} />}
