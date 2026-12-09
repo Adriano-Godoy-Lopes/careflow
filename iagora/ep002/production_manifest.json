@@ -1,0 +1,185 @@
+{
+ "projeto": "IAgora?",
+ "serie": "O Último Humano",
+ "episodio": "EP002 — Alguém sabe meu nome",
+ "status": "BLOQUEADO: falas geradas no ElevenLabs, mas os MP3 não puderam ser baixados (host elevenlabsusercontent.com fora da allowlist de rede; liberação negada pelo usuário). Vídeo NÃO renderizado.",
+ "elevenlabs": {
+  "flow_id": "B2m0sOBYMYEEZ8UItlzB",
+  "modelo": "eleven_v4",
+  "voice_ids": {
+   "iago": "RYfgOHfVXxTmQpvZ7kBW",
+   "narrador": "uVonBzkLRz8EDqzd33Yc",
+   "misterio": "nbH5jIhQhHYsBqcb69PN"
+  },
+  "observacao_configuracoes": "A ferramenta de geração do conector não aceita stability/similarity; valem as configurações salvas em cada voz. Voz MISTERIOSA já existia na conta (nbH5jIhQhHYsBqcb69PN).",
+  "generations_count": 1,
+  "creditos_consumidos_total": 883,
+  "plano": "creator, limite 122718 caracteres/créditos"
+ },
+ "falas": [
+  {
+   "id": "MISTERIO_01",
+   "voz": "misterio",
+   "voice_id": "nbH5jIhQhHYsBqcb69PN",
+   "texto_com_audio_tags": "[whispers] IAgo... não olhe pra trás.",
+   "generation_id": "XyZsYKhuHYCCdOB9O2T9",
+   "creditos": 37,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "IAGO_01",
+   "voz": "iago",
+   "voice_id": "RYfgOHfVXxTmQpvZ7kBW",
+   "texto_com_audio_tags": "[terrified] Como você sabe meu nome?!",
+   "generation_id": "ARGzaPR9h2yGwDcMJs1o",
+   "creditos": 37,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "NARRADOR_01",
+   "voz": "narrador",
+   "voice_id": "uVonBzkLRz8EDqzd33Yc",
+   "texto_com_audio_tags": "[serious] Vocês decidiram que IAgo deveria entrar. E foi exatamente o que ele fez.",
+   "generation_id": "a5nEdoIsiovoGH94hMWY",
+   "creditos": 82,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "NARRADOR_02",
+   "voz": "narrador",
+   "voice_id": "uVonBzkLRz8EDqzd33Yc",
+   "texto_com_audio_tags": "[mysterious] Tudo parecia normal. Exceto por um detalhe... as pessoas simplesmente haviam desaparecido.",
+   "generation_id": "nLjr4fNSq6L62m1cX2HW",
+   "creditos": 103,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "IAGO_02",
+   "voz": "iago",
+   "voice_id": "RYfgOHfVXxTmQpvZ7kBW",
+   "texto_com_audio_tags": "[nervous] Tem alguém aqui?",
+   "generation_id": "Xe2F7WjkLJ09gjHEbZJs",
+   "creditos": 26,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "IAGO_03",
+   "voz": "iago",
+   "voice_id": "RYfgOHfVXxTmQpvZ7kBW",
+   "texto_com_audio_tags": "[desperate] Quem é você?! Cadê todo mundo?!",
+   "generation_id": "skw2gyRb8RsHCu687CMg",
+   "creditos": 43,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "MISTERIO_02",
+   "voz": "misterio",
+   "voice_id": "nbH5jIhQhHYsBqcb69PN",
+   "texto_com_audio_tags": "[serious] Escute com atenção. Você está correndo perigo.",
+   "generation_id": "n4O3B4dnuQZUXDiIknB2",
+   "creditos": 56,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "MISTERIO_03",
+   "voz": "misterio",
+   "voice_id": "nbH5jIhQhHYsBqcb69PN",
+   "texto_com_audio_tags": "[urgent] Suba até o terceiro andar. Lá você vai encontrar respostas.",
+   "generation_id": "bHpyXyUzcH2IftRpK2UX",
+   "creditos": 68,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "IAGO_04",
+   "voz": "iago",
+   "voice_id": "RYfgOHfVXxTmQpvZ7kBW",
+   "texto_com_audio_tags": "[confused] Respostas sobre o quê?",
+   "generation_id": "mkKfxY81qhN3oVg9Nn3Y",
+   "creditos": 33,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "MISTERIO_04",
+   "voz": "misterio",
+   "voice_id": "nbH5jIhQhHYsBqcb69PN",
+   "texto_com_audio_tags": "[ominous] Sobre por que você foi o único que ficou.",
+   "generation_id": "WMK1qoWGXwEnCNwoZgLA",
+   "creditos": 51,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "IAGO_05",
+   "voz": "iago",
+   "voice_id": "RYfgOHfVXxTmQpvZ7kBW",
+   "texto_com_audio_tags": "[anxious] Alô?! Você ainda tá aí?!",
+   "generation_id": "wWeeh8kr7CCRQ1gqC7vW",
+   "creditos": 34,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "NARRADOR_03",
+   "voz": "narrador",
+   "voice_id": "uVonBzkLRz8EDqzd33Yc",
+   "texto_com_audio_tags": "[tense] Talvez IAgo não fosse a única coisa naquele prédio.",
+   "generation_id": "0hLSgJgi1k7238cpMDlx",
+   "creditos": 59,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "IAGO_06",
+   "voz": "iago",
+   "voice_id": "RYfgOHfVXxTmQpvZ7kBW",
+   "texto_com_audio_tags": "[whispers] Isso não pode ser uma pessoa...",
+   "generation_id": "zh3LxREEoaATx1Y4tDDJ",
+   "creditos": 42,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "IAGO_07",
+   "voz": "iago",
+   "voice_id": "RYfgOHfVXxTmQpvZ7kBW",
+   "texto_com_audio_tags": "[panicked] Se eu subir, posso descobrir a verdade. Mas se eu ficar... [gasps] E agora?!",
+   "generation_id": "xwGs1MdcCgYV5TwtsvFi",
+   "creditos": 87,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "NARRADOR_04",
+   "voz": "narrador",
+   "voice_id": "uVonBzkLRz8EDqzd33Yc",
+   "texto_com_audio_tags": "[dramatic] Subir ao terceiro andar ou pegar o rádio e fugir?",
+   "generation_id": "ilOnknZeXvbIReExxqWQ",
+   "creditos": 60,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  },
+  {
+   "id": "NARRADOR_05",
+   "voz": "narrador",
+   "voice_id": "uVonBzkLRz8EDqzd33Yc",
+   "texto_com_audio_tags": "[confident] Comente A ou B. O destino de IAgo está nas suas mãos.",
+   "generation_id": "WDoAIBZEUlaR3tySW5xm",
+   "creditos": 65,
+   "arquivo_local": null,
+   "duracao_real_s": null
+  }
+ ],
+ "reutilizados": {
+  "vinheta_oficial": "iagora/out/IAgora_Vinheta_V2.mp4 + iagora/public/audio/vinheta2.wav (nenhuma regeneração)"
+ },
+ "versao_render": null
+}
