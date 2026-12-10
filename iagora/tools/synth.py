@@ -50,3 +50,16 @@ def drone(d, f0=55.0, lvl=1.0):
     return x * (0.7 + 0.3 * np.sin(2 * np.pi * 0.11 * t)) * 0.25 * lvl
 def shimmer(d):
     t = tt(d); return sum(np.sin(2 * np.pi * f * t) * (0.5 + 0.5 * np.sin(2 * np.pi * r * t + p)) for f, r, p in [(1760, 0.2, 0), (2093, 0.13, 1), (2349, 0.17, 2)]) * 0.025
+# ---- EP.002 ----
+def breath(d=1.4):  # respiracao nervosa: inspira/expira
+    t = tt(d); x = lp(noise(d), 1800) * 0.5; e = np.sin(np.pi * np.clip(t / (d * 0.45), 0, 1)) ** 2 * (t < d * 0.45) + 0.8 * np.sin(np.pi * np.clip((t - d * 0.5) / (d * 0.5), 0, 1)) ** 2 * (t >= d * 0.5); return x * e * 0.7
+def creak(d=0.9):  # rangido de porta: glissando com vibrato + atrito
+    t = tt(d); f = 180 + 260 * (t / d) ** 1.5 + 18 * np.sin(2 * np.pi * 11 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.35 * np.sin(3 * ph)) * 0.25 + lp(noise(d), 2500) * 0.1; return x * env(len(t), 0.08, 0.3) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t + 1) ** 2)
+def flicker(d=2.0):  # lampada defeituosa: zumbido 100 Hz com cortes e estalos
+    t = tt(d); g = (np.sin(2 * np.pi * 9 * t) + np.sin(2 * np.pi * 23 * t + 1) > -0.3).astype(float); g = lp(g, 400)
+    x = (np.sin(2 * np.pi * 100 * t) * 0.35 + np.sin(2 * np.pi * 200 * t) * 0.2 + hp(noise(d), 2000) * 0.15) * g
+    for i in np.where(np.abs(np.diff(g)) > 0.5)[0][:30]: x[i:i + 300] += hp(noise(300 / SR), 1500)[:len(x[i:i + 300])] * 0.5
+    return x * 0.8
+def handle():  # macaneta girando: cliques metalicos
+    d = 0.5; o = np.zeros(int(d * SR)); put(o, click() * 1.2, 0.0); put(o, metal_clang()[:int(0.3 * SR)] * 0.25, 0.02); put(o, click(), 0.22); put(o, lp(noise(0.3), 3000) * decay(0.3, 0.1) * 0.2, 0.05); return o
